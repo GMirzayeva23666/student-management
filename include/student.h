@@ -40,4 +40,9 @@ typedef struct{
     EnrollmentStatus status;
 } Student;
 
+const char *major_to_string(Major major);
+const char *status_to_string(EnrollmentStatus status);
+void print_student(const Student *s);
+int is_valid_gpa(float gpa);
+int is_valid_credits(int credits);
 #endif
