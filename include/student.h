@@ -1,4 +1,5 @@
 #ifndef STUDENT_H
+#include <stddef.h>
 
 #define STUDENT_H
 #define NAME_LEN 50
@@ -45,4 +46,15 @@ const char *status_to_string(EnrollmentStatus status);
 void print_student(const Student *s);
 int is_valid_gpa(float gpa);
 int is_valid_credits(int credits);
+
+typedef struct{
+    Student *items;
+    size_t count;
+    size_t capacity;
+} StudentList;
+void init_student_list(StudentList *list);
+void free_student_list(StudentList *list);
+int add_student(StudentList *list, Student new_student);
+int find_student_index_by_id(const StudentList *list, int id);
+
 #endif
